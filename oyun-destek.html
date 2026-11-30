@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyun Stüdyosu Destekleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, plain guide: one question, then a short answer list
+   IDEA a help-desk leaflet: "what do you need?" then only the supports for that need
+   PICTURE four large need buttons, then a compact list with the amount on the right
+   COLOUR white, near-black ink, one teal for the chosen need and amounts, amber only for the deadline
+   TYPE Inter throughout, 17px body
+   LAYOUT single 760px column; 2x2 need grid (stacked on phone); rows expand for details */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121619);--ink:light-dark(#16181b,#eceff1);--sub:light-dark(#4a5057,#b9c2c7);--rule:light-dark(#e1e5e8,#2c353a);--soft:light-dark(#f5f7f8,#1a2125);--teal:light-dark(#0a5c62,#6cc9cf);--tealbg:light-dark(#e5f2f2,#13292c);--amb:light-dark(#7a4200,#f2b866);--ambbg:light-dark(#fff4e0,#2d2412)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:2px}
+.col{max-width:760px;margin:0 auto;padding:0 max(20px,4vw)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:clamp(32px,5vw,56px) 0 10px;text-wrap:balance}
+.lede{margin:0 0 20px;color:var(--sub)}
+.dead{background:var(--ambbg);border-radius:10px;padding:14px 16px;margin:0 0 32px;font-size:16px}
+.dead b{color:var(--amb)}
+h2{font-size:22px;line-height:1.3;margin:0 0 14px}
+.needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 36px}
+.need{display:block;text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:12px;padding:16px 18px;cursor:pointer;min-height:44px}
+.need b{display:block;font-size:18px;line-height:1.3;margin-bottom:4px}
+.need span{display:block;font-size:15px;color:var(--sub)}
+.need[aria-pressed=true]{border-color:var(--teal);background:var(--tealbg)}
+.need:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.rh h2{margin:0}
+.rh span{color:var(--sub);font-size:15px}
+details.it{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:16px 4px;align-items:start}
+summary::-webkit-details-marker{display:none}
+summary .nm{font-weight:600;font-size:18px;line-height:1.35}
+summary .one{grid-column:1;color:var(--sub);font-size:16px}
+summary .am{grid-column:2;grid-row:1/3;text-align:right;font-weight:700;color:var(--teal);white-space:nowrap}
+summary .ins{display:block;font-size:14px;color:var(--sub);font-weight:400;margin-top:2px}
+summary:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:20px;margin-left:8px;vertical-align:2px}
+.pill.top{background:var(--tealbg);color:var(--teal)}
+.pill.w{background:var(--ambbg);color:var(--amb)}
+.pill.d{background:var(--ambbg);color:var(--amb)}
+.more{font-size:14px;color:var(--teal);font-weight:500}
+details[open] .more{display:none}
+.det{background:var(--soft);border-radius:10px;padding:14px 16px;margin:0 0 16px;font-size:16px}
+.det dl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px 16px;margin:0}
+.det dt{color:var(--sub)}
+.det dd{margin:0}
+.det dd a{display:inline-block;margin-right:14px}
+.notes{margin:40px 0 0;padding:20px 0 0;border-top:1px solid var(--rule);font-size:16px}
+.notes p{margin:0 0 12px}
+details.src{margin:8px 0 0}
+details.src summary{display:block;padding:12px 0;font-weight:600}
+details.src ol{padding-left:1.5em;font-size:15px;margin:0 0 16px}
+details.src li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{color:var(--sub);font-size:14px;padding:24px 0 48px;border-top:1px solid var(--rule);margin-top:16px}
+@media(max-width:600px){.needs{grid-template-columns:minmax(0,1fr)}summary{grid-template-columns:minmax(0,1fr)}summary .am{grid-column:1;grid-row:auto;text-align:left;white-space:normal}.det dl{grid-template-columns:minmax(0,1fr);gap:2px}.det dt{margin-top:8px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="col">
+<h1>Oyun stüdyoları için devlet destekleri</h1>
+<p class="lede">Türkiye'de oyun stüdyoları bilişim şirketi sayılıyor. Aşağıdan ihtiyacını seç; sana uygun destekleri, tutarlarıyla birlikte gösterelim.</p>
+<h2>Ne için destek arıyorsun?</h2>
+<div class="needs" id="needs" role="group" aria-label="İhtiyaç seç"></div>
+<div class="rh"><h2 id="rt"></h2><span id="rc"></span></div>
+<div id="list"></div>
+<div class="notes">
+<p><b>Bilmen gerekenler.</b> Ticaret Bakanlığı desteklerinde bazı harcamalar için önceden onay almak gerekiyor; onaysız harcama ödenmiyor. "Teyit et" etiketli maddeler resmi kaynakla doğrulanamadı, başvurmadan önce mali müşavirine sor.</p>
+<details class="src" id="kaynaklar"><summary>Kaynaklar (24)</summary><ol id="srcs"></ol></details>
+</div>
+<footer>30 Kasım 2026 itibarıyla derlendi. Bilgilendirme amaçlıdır; tutar ve tarihler değişebilir.</footer>
+</div>
+<script>
+{
+const S=[
+["Destek Üst Limitleri Özet Tablo (Hizmet Sektörlerinin Desteklenmesine İlişkin Genelge eki), Ticaret Bakanlığı","https://ticaret.gov.tr/data/69c69bfb269de1c46c3a1687/Destek%20%C3%9Cst%20Limitleri%20%C3%96zet%20Tablo.xlsx"],
+["Hizmet İhracatının Tanımlanması, Sınıflandırılması ve Hizmet Sektörlerinin Desteklenmesi Hakkında Karar (10962), Ticaret Bakanlığı","https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf"],
+["Hizmet Sektörlerinin Desteklenmesine İlişkin Genelge, Ticaret Bakanlığı","https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf"],
+["Marka ve TURQUALITY destekleri genişletildi (TÜR Belgesi şartı), Alo Maliye, 31.10.2026","https://www.alomaliye.com/2026/10/31/marka-ve-turquality-destekleri-genisletildi/"],
+["İSTKA 2026 Yaratıcı Ekonominin Güçlendirilmesi – Başvuru Rehberi","https://istka.org.tr/Archive/Content/fb6a2aea7e086f55384c8c23ad3b82e70716020b.pdf"],
+["TÜBİTAK Destekleri, dipmo.net","https://dipmo.net/tubitak-destekleri/"],
+["Ar-Ge Destekleri, dipmo.net","https://dipmo.net/ar-ge-destekleri/"],
+["TÜBİTAK sanayi/girişimcilik ulusal destek programları","https://www.tubitak.gov.tr/tr/destekler/girisimcilik/ulusal-destek-programlari"],
+["BiGG Yatırım Programı 2026-2 Çağrısı, TÜBİTAK","https://www.tubitak.gov.tr/tr/destekler/destek/sanayi/ulusal-destek-programlari/cagri-bigg-yatirim-programi-2026-2-cagrisi-acildi"],
+["TÜBİTAK BiGG Yatırım: girişimcilere 1,35 milyon lira, Takvim","https://www.takvim.com.tr/teknoloji/tubitak-girisimcilere-1-milyon-350-bin-lira-yatirim-destegi-veriyor-6516706"],
+["BiGG+ Tohum Yatırım 2026 Yılı 1. Çağrısı, TÜBİTAK","https://tubitak.gov.tr/tr/duyuru/bigg-tohum-yatirim-2026-yili-1-cagrisi-aciliyor"],
+["Government provides support for SMEs in gaming industry, Hürriyet Daily News","https://hurriyetdailynews.com/government-provides-support-for-smes-in-gaming-industry-220763"],
+["Oyun sektörüne dev destek: KOSGEB'den 2,3 milyar lira, Bengütürk","https://www.benguturk.com/ekonomi/oyun-sektorune-dev-destek-milyarlarca-lira-kobilere-aktarildi-264837h"],
+["KOSGEB Destekleri, dipmo.net","https://dipmo.net/kosgeb-destekleri/"],
+["KOSGEB Kapasite Geliştirme Destek Programı çağrısı, dipmo.net","https://dipmo.net/kosgeb-kapasite-gelistirme-destek-programi-cagrisi-yayinda/"],
+["Kapasite Geliştirme 2026 2. dönem ve Teknogirişim Rozeti muafiyeti, Milliyet","https://www.milliyet.com.tr/haber/7605977/"],
+["KOSGEB Küresel Rekabetçilik Programı, dipmo.net","https://dipmo.net/kosgeb-kuresel-rekabetcilik-programi/"],
+["Açık Çağrılar Paneli, dipmo.net","https://dipmo.net/merkezi-cagri-paneli/"],
+["KOSGEB İşletme Geliştirme Destek Programı (program metni)","https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/%C4%B0sletme%20Gelistirme%20Destek%20Program%C4%B1/2023/2023.06.02/%C4%B0%C5%9Fletme_Geli%C5%9Ftirme_Destek_Program%C4%B1.pdf"],
+["Oyun geliştiricilerinin şirketleşmesi desteklenecek (BUG Lab TEKMER), Haberler.com","https://www.haberler.com/oyun-gelistiricilerinin-sirketlesmesi-14668085-haberi/"],
+["Girişim yatırımlarında hedef 1 milyar dolar (Tech Visa, Teknogirişim Rozeti), Ekonomist","https://www.ekonomist.com.tr/teknoloji/girisim-yatirimlarinda-hedef-1-milyar-dolar-turcorn-sayisi-13-e-cikarilacak-80471"],
+["Bakan Kacır: 300 milyon dolarlık kaynağı girişim sermayesi fonlarına aktaracağız, NTV","https://www.ntv.com.tr/gundem/bakan-kacir-300-milyon-dolarlik-kaynagi-girisim-sermayesi-fonlarina-aktaracagiz-1723158"],
+["TEKNOFEST Girişim Programı 2026 başvuruları, TÜBİTAK","https://tubitak.gov.tr/en/node/18553"],
+["Türkiye Bilişim Sektörünün Uluslararasılaşması ve E-Turquality Kararı (5447), Lexpera","https://www.lexpera.com.tr/mevzuat/cumhurbaskani-kararlari/turkiye-bilisim-sektorunun-uluslararasilasmasi-ve-e-turquality-bilisimin-yildizlari-programi-2/2"]
+];
+const SH=["Bakanlık üst limitler tablosu","10962 sayılı Karar","Hizmet sektörleri genelgesi","Alo Maliye","İSTKA başvuru rehberi","dipmo.net – TÜBİTAK","dipmo.net – Ar-Ge","TÜBİTAK program listesi","TÜBİTAK – BiGG 2026-2","Takvim","TÜBİTAK – BiGG+","Hürriyet Daily News","Bengütürk","dipmo.net – KOSGEB","dipmo.net – Kapasite Geliştirme","Milliyet","dipmo.net – Küresel Rekabetçilik","dipmo.net – Açık çağrılar","KOSGEB program metni","Haberler.com","Ekonomist","NTV","TÜBİTAK – TEKNOFEST","Lexpera – 5447 sayılı Karar"];
+const N=[
+["pazarlama","Yurt dışında satış ve pazarlama","Reklam, mağaza komisyonu, sunucu, fuar"],
+["gelistirme","Oyun ve teknoloji geliştirme","Ar-Ge hibeleri, patent"],
+["finansman","Şirket kurma ve finansman","Yatırım, hibe, kredi"],
+["vergi","Vergi ve çalışan maliyetleri","Vergi istisnaları, maaş destekleri, vize"]
+];
+const TA="Ticaret Bakanlığı";
+// [need, top, name, one-liner, short amount, institution, full amount, who, note, status, sources, flag]
+const R=[
+["pazarlama",1,"Dijital ürün tanıtım desteği","Oyunlarının yurt dışı reklam harcamalarının yarısı geri ödenir.","Yılda 50 milyon TL'ye kadar",TA,"%50; ürün başına 15 milyon TL; yılda en fazla 10 ürün; 5 yıl. Hedef ülkelerde oran 20 puan artar.","Yurt dışına satış yapan bilişim şirketleri","Kullanıcı edinme (UA) reklamlarının kapsamı genelgeden teyit edilmeli.","Sürekli açık",[1,2,3]],
+["pazarlama",1,"Platform komisyon desteği","App Store, Google Play ve Steam'e ödediğin komisyonun yarısı geri ödenir.","Yılda 20 milyon TL'ye kadar",TA,"%50; ürün başına 4 milyon TL; yılda en fazla 10 ürün; 5 yıl.","Yurt dışına satış yapan bilişim şirketleri","","Sürekli açık",[1,2,3]],
+["pazarlama",0,"Reklam, tanıtım ve pazarlama desteği","Stüdyonun ve markanın yurt dışı tanıtımı için.","Yılda 25 milyon TL'ye kadar",TA,"%50; 5 yıl. Hedef ülkelerde oran 20 puan artar.","Tüm hizmet şirketleri","Özel tanıtım faaliyetleri için ön onay gerekir.","Sürekli açık",[1,2,3]],
+["pazarlama",0,"Barındırma desteği","Oyun sunucusu ve bulut giderlerinin yarısı.","Yılda 5 milyon TL'ye kadar",TA,"%50; 5 yıl.","Bilişim şirketleri","","Sürekli açık",[1,2,3]],
+["pazarlama",0,"Yazılım lisans desteği","Oyun motoru, araç ve SDK lisanslarının yarısı.","Yılda 2,5 milyon TL'ye kadar",TA,"%50; 5 yıl.","Bilişim şirketleri","","Sürekli açık",[1,3]],
+["pazarlama",0,"Fuar ve etkinlik katılımı","Gamescom, GDC gibi fuarlara katılım masraflarının yarısı.","Fuar başına 1,5 milyon TL",TA,"%50; yurt dışı etkinlik 1,5 milyon TL (prestijli 3 milyon TL); yurt içi etkinlik 600.000 TL (prestijli 1,2 milyon TL).","Tüm hizmet şirketleri","Etkinlik, Bakanlığın desteklenen etkinlik listesinde olmalı.","Sürekli açık",[1,3]],
+["pazarlama",0,"Yurt dışı ofis (birim) desteği","Yurt dışındaki ofis ya da şube kirasının yarısı.","Yılda 6 milyon TL",TA,"%50; ülke başına en fazla 25 birim; 5 yıl.","Tüm hizmet şirketleri","","Sürekli açık",[1,3]],
+["pazarlama",0,"Diğer ihracat kalemleri","Acente komisyonu, belgelendirme, marka tescili, pazar raporları, üyelikler.","Yılda 2,5–6 milyon TL",TA,"%50. Acente 6 milyon TL; belgelendirme 4 milyon TL; tescil, rapor, veri tabanı ve üyelik 2,5'er milyon TL; dublaj ve alt yazı 12 milyon TL.","Tüm hizmet şirketleri","Dublaj desteği kültürel ve kreatif endüstrilere açık; oyun lokalizasyonunun kapsama girip girmediği belirsiz.","Sürekli açık",[1,3]],
+["pazarlama",0,"Marka ve E-TURQUALITY programları","Büyümüş stüdyolar için aynı destekler, çok daha yüksek limitlerle.","Yılda 500 milyon TL'ye kadar",TA,"%50. Dijital ürün tanıtımı 75 milyon TL (E-TURQUALITY'de 100 milyon); platform komisyonu 30 milyon TL (40 milyon); danışmanlık 40 milyon TL; test, istihdam ve iş planı destekleri. Toplam yıllık tavan Marka'da 250, E-TURQUALITY'de 500 milyon TL.","Programa başvurup kabul edilen şirketler","Ön inceleme bedeli 500.000 TL. Danışmanlıkta alınan yazılımlar için TÜR Belgesi şartı var (Ekim 2026).","Başvuru ve kabulle",[1,3,4]],
+["pazarlama",0,"Sürdürülebilirlik Programı","Belgelendirme, danışmanlık ve eğitim giderlerinin yarısı.","Toplam 20 milyon TL",TA,"%50; firma başına toplam 20 milyon TL; 5 yıl.","Bilişim dahil hizmet şirketleri","","Sürekli açık",[1,2]],
+["pazarlama",0,"Tekno Hızlandırıcı ve Teknoloji Pazarlama Ofisi","Teknopark ve derneklerin yürüttüğü ortak ihracat projeleri.","Proje başına 25–35 milyon TL",TA,"%50; Tekno Hızlandırıcı 25 milyon TL, Uluslararası Teknoloji Pazarlama Ofisi 35 milyon TL.","Teknoparklar ve dernekler başvurur","Stüdyolar bu projelere katılımcı olarak girer.","Kuruluşun projesine bağlı",[1,2]],
+["gelistirme",1,"TÜBİTAK 1507 – İlk Ar-Ge projesi","Küçük stüdyoların ilk Ar-Ge projesi için hibe.","3,5 milyon TL'ye kadar, %75 hibe","TÜBİTAK","Geri ödemesiz %75; üst limit 3,5 milyon TL.","İlk Ar-Ge projesini yapacak KOBİ'ler","Oyunun kendisi değil, içindeki teknolojik yenilik (motor, yapay zekâ, ağ altyapısı) desteklenir.","Yılda 2 çağrı",[7,6]],
+["gelistirme",1,"TÜBİTAK 1501 – Sanayi Ar-Ge projesi","Daha büyük Ar-Ge projeleri için hibe.","%75 hibe, üst limit yok","TÜBİTAK","KOBİ'lere geri ödemesiz %75; bütçe üst limiti yok.","Sermaye şirketleri","Son 5 yılda oyun alanında 211 projeye 863 milyon TL verildi.","Yılda 2 çağrı",[7,6,12]],
+["gelistirme",0,"TÜBİTAK 1505 – Üniversiteyle ortak proje","Bir üniversiteyle birlikte yürütülen Ar-Ge projesi.","2 milyon TL'ye kadar","TÜBİTAK","KOBİ'lere %75.","Şirket ve üniversite birlikte","","Her zaman açık",[6]],
+["gelistirme",0,"TÜBİTAK 1707 – Siparişe dayalı Ar-Ge","Bir müşterinin siparişiyle yapılan Ar-Ge.","Çağrıya göre","TÜBİTAK","Tutar ve süre çağrıya göre; BİGG dışı işbirliklerinde %40.","KOBİ'ler","","Çağrılı",[6]],
+["gelistirme",0,"TÜBİTAK 1602 – Patent desteği","Oyun teknolojilerinin patent başvuru masrafları.","Patent masrafları","TÜBİTAK","Patent başvuru ve tescil masrafları.","Şirketler ve bireyler","","Sürekli açık",[8]],
+["finansman",1,"TÜBİTAK BiGG Yatırım","Henüz şirket kurmamış ekiplere hızlandırma ve yatırım.","Yaklaşık 1,35 milyon TL","TÜBİTAK","Hızlandırma programının ardından %3 hisse karşılığı yatırım.","Şirket kurmamış girişimciler","","Dönemsel; 2026-2 çağrısı kapandı",[9,10]],
+["finansman",1,"KOSGEB Girişimcilik Destek Programı","Yeni kurulan şirkete başlangıç desteği.","1,5 milyon TL'ye kadar","KOSGEB","%80'i geri ödemeli; genç, kadın, engelli, gazi ve şehit yakını girişimcilere +150.000 TL.","Yeni girişimciler","KOSGEB son 5 yılda 5.145 oyun KOBİ'sine 2,3 milyar TL ödedi.","Çağrılı",[14,13]],
+["finansman",0,"KOSGEB Kapasite Geliştirme","Büyüyen şirketlere faiz destekli kredi.","1–20 milyon TL kredi","KOSGEB","Faiz veya kâr payı destekli kredi.","Hızlı büyüyen KOBİ'ler","Teknogirişim Rozeti olanlarda hızlı büyüme şartı aranmıyor.","Dönemsel",[15,16]],
+["finansman",0,"KOSGEB Küresel Rekabetçilik","Yurt dışında rekabet eden teknoloji şirketlerine kredi.","5–50 milyon TL kredi","KOSGEB","20 puana kadar faiz indirimi.","Orta ve yüksek teknolojili KOBİ'ler","","Şu an kapalı",[17,18]],
+["finansman",0,"KOSGEB İşletme Geliştirme","Fuar, iş gezisi, belgelendirme ve marka tescili için küçük hibeler.","Kalem bazlı hibe","KOSGEB","Geri ödemesiz; kalem bazlı limitler.","KOBİ'ler","","Sürekli açık",[19]],
+["finansman",0,"TÜBİTAK BiGG+ Tohum Yatırım","BiGG'den mezun şirketlere ikinci tur yatırım.","Fon yatırımı","TÜBİTAK","BiGG+ Girişim Sermayesi Fonu yatırımı.","BiGG veya 1512 mezunu şirketler","","2026-1 ön kaydı kapandı",[11]],
+["finansman",0,"TEKMER ve oyun hızlandırıcıları","Oyuna özel kuluçka ve hızlandırma programları.","Program bazlı","KOSGEB","Mentorluk, ofis ve ağ desteği.","TEKMER'e kabul edilen girişimler","Örneğin Bahçeşehir Üniversitesi'nin BUG Lab programı.","TEKMER'e göre",[20]],
+["finansman",0,"İSTKA Yaratıcı Ekonomi","Oyun dahil yaratıcı sektör projelerine hibe.","Proje başına 5–20 milyon TL","İstanbul Kalkınma Ajansı","%25–75; toplam bütçe 300 milyon TL.","Dernekler, teknoparklar, üniversiteler; şirketler ortak olarak","Şirketler başvuru sahibi olamaz, projeye ortak olabilir.","4 Aralık 2026'da kapanıyor",[5],"d"],
+["finansman",0,"TEKNOFEST Girişim Programı","Teknoloji girişimlerine finansman ve mentorluk.","Aşamaya göre","T3 Vakfı","Finansman, mentorluk ve yatırımcı ağı.","Teknoloji girişimleri","","Yıllık çağrı",[23]],
+["finansman",0,"Kamu destekli yatırım fonları","Devletin kaynak aktardığı girişim sermayesi fonları.","300 milyon $ kaynak","Sanayi ve Teknoloji Bakanlığı","Bakanlık fon çağrılarıyla aktarılan kaynak.","Fonlar; stüdyolar bu fonlardan yatırım alır","","Fonlara göre",[22]],
+["finansman",0,"KGF kefaletli kredi","Teminatı yetmeyen şirketlere kredi kefaleti.","Kefalet","Kredi Garanti Fonu","Bankalar üzerinden kefalet.","KOBİ'ler","","Sürekli açık",[],"w"],
+["finansman",0,"EIC Accelerator (AB)","Yenilikçi şirketlere Avrupa Birliği hibesi ve yatırımı.","Hibe + yatırım","Avrupa Komisyonu","Hibe ve özsermaye yatırımı.","Yenilikçi KOBİ'ler","Derin teknoloji içeren projeler için. Türkiye irtibat noktası TÜBİTAK.","Dönemsel",[],"w"],
+["vergi",1,"Teknopark teşvikleri","Teknoparktaki şirketlerde yazılım kazancı ve maaşlar vergiden muaf.","Vergi istisnası","Sanayi ve Teknoloji Bakanlığı","Kurumlar vergisi istisnası, personel gelir vergisi stopaj istisnası, SGK işveren payı desteği, KDV istisnası.","Teknoparkta yerleşik şirketler","Teknoparklarda 876 oyun şirketi var.","Sürekli",[12],"w"],
+["vergi",1,"Çalışan maaş desteği (ihracat)","Yurt dışına satış yapan stüdyolarda çalışan maliyetinin yarısı.","Kişi başı ayda 90.000 TL",TA,"%50; yurt içi çalışan 90.000 TL, yurt dışı çalışan 250.000 TL; en fazla 5 kişi (Marka/E-TURQUALITY'de 10); 5 yıl.","Bilişim şirketleri","","Sürekli açık",[1,3]],
+["vergi",0,"Ar-Ge ve Tasarım Merkezi teşvikleri","Yeterli Ar-Ge kadrosu olan şirketlere vergi ve prim avantajı.","Vergi ve SGK teşviki","Sanayi ve Teknoloji Bakanlığı","Ar-Ge indirimi, gelir vergisi stopaj teşviki, SGK işveren payı desteği.","Asgari personel şartını sağlayan şirketler","Oyun alanında 13 Ar-Ge ve 5 tasarım merkezi var.","Sürekli",[12],"w"],
+["vergi",0,"Proje bazlı Ar-Ge indirimi","Ar-Ge harcamalarını vergi matrahından düşebilirsin.","Vergi indirimi","Gelir İdaresi","Ar-Ge harcamalarının kurumlar vergisi matrahından indirimi.","Ar-Ge merkezi olmayan şirketler de (koşullu)","","Sürekli",[],"w"],
+["vergi",0,"Hizmet ihracatı kazanç indirimi","Yurt dışından kazandığın gelirin bir kısmı vergiden düşülür.","Vergi indirimi","Gelir İdaresi","Yurt dışına verilen hizmetlerden elde edilen kazancın bir kısmı matrahtan indirilir.","Yurt dışına hizmet satan şirketler","Oran ve şartları mali müşavirine sor.","Sürekli",[],"w"],
+["vergi",0,"Teknogirişim Rozeti","Destek ve teşviklerde öncelik sağlayan resmi rozet.","Öncelik","Sanayi ve Teknoloji Bakanlığı","Doğrudan para yok; programlarda öncelik ve bazı şartlardan muafiyet.","Teknoloji girişimleri","","Sürekli",[21,16]],
+["vergi",0,"Türkiye Tech Visa","Yabancı geliştirici ve kurucular için vize kolaylığı.","Vize","Sanayi ve Teknoloji Bakanlığı","Vize ve yerleşim kolaylığı.","Yabancı teknoloji yetenekleri ve girişimciler","","Sürekli",[21]]
+];
+const e=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link=i=>S[i-1][1]?`<a href="${e(S[i-1][1])}" target="_blank" rel="noopener">${e(SH[i-1])}</a>`:e(SH[i-1]);
+const item=([,top,nm,one,am,ins,full,who,note,st,src,f])=>`<details class="it"><summary><span class="nm">${e(nm)}${top?'<span class="pill top">Önce buna bak</span>':""}${f==="w"?'<span class="pill w">Teyit et</span>':""}</span><span class="one">${e(one)} <span class="more">Ayrıntılar</span></span><span class="am">${e(am)}<span class="ins">${e(ins)}</span></span></summary><div class="det"><dl><dt>Tutar ve oran</dt><dd>${e(full)}</dd><dt>Kim başvurur</dt><dd>${e(who)}</dd>${note?`<dt>Bilmen gereken</dt><dd>${e(note)}</dd>`:""}<dt>Durum</dt><dd>${e(st)}</dd><dt>Kaynak</dt><dd>${src.length?src.map(link).join(""):"Resmi kaynakla doğrulanamadı"}</dd></dl></div></details>`;
+document.getElementById("srcs").innerHTML=S.map(([t,u])=>`<li>${u?`<a href="${e(u)}" target="_blank" rel="noopener">${e(t)}</a>`:e(t)}</li>`).join("");
+const needs=document.getElementById("needs");
+needs.innerHTML=N.map(([id,t,s])=>`<button class="need" type="button" data-n="${id}" aria-pressed="false"><b>${e(t)}</b><span>${e(s)} · ${R.filter(r=>r[0]===id).length} destek</span></button>`).join("");
+const show=id=>{
+if(!N.some(n=>n[0]===id))id=N[0][0];
+for(const b of needs.children)b.setAttribute("aria-pressed",String(b.dataset.n===id));
+const rs=R.filter(r=>r[0]===id).sort((a,b)=>b[1]-a[1]);
+document.getElementById("rt").textContent=N.find(n=>n[0]===id)[1];
+document.getElementById("rc").textContent=rs.length+" destek";
+document.getElementById("list").innerHTML=rs.map(item).join("");
+};
+needs.addEventListener("click",ev=>{const b=ev.target.closest(".need");if(!b)return;show(b.dataset.n);try{history.replaceState(null,"","#"+b.dataset.n)}catch(_){}});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
